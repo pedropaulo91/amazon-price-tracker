@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Monitor de Preços - Amazon BR</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Monitor de Preços - Amazon BR</h1>
+      <button id="check-now" title="Verificar todos os preços agora">Verificar agora</button>
+    </header>
+
+    <section id="current-product" hidden>
+      <button id="track" class="primary">Monitorar este produto</button>
+      <p id="track-error" class="hint" hidden></p>
+    </section>
+
+    <ul id="product-list"></ul>
+    <p id="empty-message" class="hint" hidden>
+      Nenhum produto monitorado. Abra a página de um produto na Amazon.com.br e clique neste ícone para adicioná-lo.
+    </p>
+
+    <footer id="summary" class="hint"></footer>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
