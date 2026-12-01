@@ -15,7 +15,7 @@ Extensão de navegador (Chrome/Edge, Manifest V3) que monitora preços de produt
 - **Sem servidor.** Todos os dados ficam em `chrome.storage.local`. Não adicionar backend, conta de usuário nem serviços externos.
 - **Sem preço-alvo.** A notificação ocorre em qualquer queda de pelo menos R$ 1,00 em relação à última verificação (`MIN_SIGNIFICANT_CHANGE_BRL` em `shared/product.js`). Variações menores atualizam o preço exibido, mas não geram aviso. Como R$ 1,00 pode ser uma fração mínima de um produto caro, `formatPercent` usa duas casas decimais abaixo de 1% para nunca exibir "0%".
 - **Somente Amazon.com.br** (`www.amazon.com.br`).
-- **Sem build e sem dependências.** JavaScript puro em módulos ES, carregado direto pelo navegador. Não há `package.json`.
+- **Sem build e sem dependências em tempo de execução.** JavaScript puro em módulos ES, carregado direto pelo navegador. O `package.json` existe só para ferramentas de desenvolvimento (ESLint e Prettier): usar apenas `devDependencies` e nunca importar pacotes em `src/`.
 - Interface, comentários e mensagens em **português do Brasil**; identificadores de código em inglês. O README tem versões em inglês e em português.
 
 ## Estrutura
@@ -24,6 +24,9 @@ Extensão de navegador (Chrome/Edge, Manifest V3) que monitora preços de produt
 LICENSE                   licença MIT
 README.md                 apresentação do projeto em inglês
 README.pt-BR.md           versão em português (manter em sincronia com README.md)
+package.json              ferramentas de desenvolvimento (não faz parte da extensão)
+eslint.config.js          regras do ESLint, incluindo as convenções do projeto
+.prettierrc.json          estilo de formatação
 manifest.json
 icons/                    ícones da extensão (16, 32, 48, 128 px)
 src/
@@ -87,7 +90,8 @@ Os produtos ficam na chave `products`, indexados por ASIN. Mudanças nesse forma
 ## Como executar e testar
 
 - **Carregar:** `chrome://extensions` → ativar **Modo do desenvolvedor** → **Carregar sem compactação** → selecionar a pasta do projeto. Após alterar o código, clicar em recarregar na extensão.
-- **Sintaxe:** `node --check <arquivo>` em cada arquivo alterado.
+- **Lint:** `npm install` (uma vez) e `npm run lint` após cada alteração; `npm run lint:fix` corrige o que for automático. Além de erros comuns, o ESLint impede `chrome.storage` fora de `storage.js`, `chrome.*` e DOM nos demais módulos de `src/shared/` e DOM em `src/background/`.
+- **Formatação:** `npm run format` formata o projeto com o Prettier; `npm run format:check` só verifica. O Prettier cuida do estilo e o ESLint, de erros e convenções: não adicionar regras de formatação ao ESLint.
 - **Lógica pura:** os módulos de `src/shared/` que não usam `chrome.*` (`price-parser.js`, `amazon.js`, `product.js`, `format.js`) podem ser importados e exercitados direto no Node.
 - Não há suíte de testes automatizados no repositório. Popup, alarmes e notificações só podem ser validados manualmente no navegador.
 

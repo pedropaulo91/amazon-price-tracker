@@ -1,2 +1,5 @@
 # Configurações e skills locais do Claude Code (material de terceiros)
 .claude/
+
+# Dependências de desenvolvimento
+node_modules/
