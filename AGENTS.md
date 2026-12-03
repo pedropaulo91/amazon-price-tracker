@@ -29,6 +29,7 @@ eslint.config.js          regras do ESLint, incluindo as convenções do projeto
 .prettierrc.json          estilo de formatação
 .lintstagedrc.json        tarefas executadas nos arquivos do commit
 .husky/pre-commit         hook que executa o lint-staged
+.github/workflows/linting.yml  CI: ESLint e Prettier em cada pull request
 manifest.json
 icons/                    ícones da extensão (16, 32, 48, 128 px)
 src/
@@ -95,6 +96,7 @@ Os produtos ficam na chave `products`, indexados por ASIN. Mudanças nesse forma
 - **Lint:** `npm install` (uma vez) e `npm run lint` após cada alteração; `npm run lint:fix` corrige o que for automático. Além de erros comuns, o ESLint impede `chrome.storage` fora de `storage.js`, `chrome.*` e DOM nos demais módulos de `src/shared/` e DOM em `src/background/`.
 - **Formatação:** `npm run format` formata o projeto com o Prettier; `npm run format:check` só verifica. O Prettier cuida do estilo e o ESLint, de erros e convenções: não adicionar regras de formatação ao ESLint.
 - **Pre-commit:** o Husky (instalado pelo `npm install`) executa o lint-staged, que roda `eslint --fix` e `prettier --write` só nos arquivos preparados para o commit. Correções automáticas entram no commit; erros que não podem ser corrigidos o bloqueiam. Requer Node 22.22.1 ou superior. Não usar `--no-verify`.
+- **CI:** o GitHub Actions roda `npm run lint` e `npm run format:check` em cada pull request (Node 22).
 - **Lógica pura:** os módulos de `src/shared/` que não usam `chrome.*` (`price-parser.js`, `amazon.js`, `product.js`, `format.js`) podem ser importados e exercitados direto no Node.
 - Não há suíte de testes automatizados no repositório. Popup, alarmes e notificações só podem ser validados manualmente no navegador.
 
